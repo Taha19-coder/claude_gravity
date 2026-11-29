@@ -6,6 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from core.config import settings
 from database.session import engine, Base
 from api.v1 import projects, tasks, agents, verification, reviews, settings as settings_api, claude, workspaces, antigravity, muse
+from security.middleware import SecurityMiddleware, RequestSizeMiddleware
+from security.errors import register_error_handlers
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -15,6 +17,13 @@ app = FastAPI(
     description="AI Software Engineering Command Center",
     version="0.1.0",
 )
+
+# Register error handlers
+register_error_handlers(app)
+
+# Add security middleware
+app.add_middleware(SecurityMiddleware)
+app.add_middleware(RequestSizeMiddleware, max_size=10 * 1024 * 1024)  # 10MB
 
 app.add_middleware(
     CORSMiddleware,

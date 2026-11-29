@@ -102,7 +102,7 @@ VALID_TRANSITIONS[TaskStatus.BUDGET_EXCEEDED] = set()
 VALID_TRANSITIONS[TaskStatus.REVIEW_BLOCKED] = set()
 
 
-class TransitionError(Exception):
+class TransitionError(ValueError):
     """Raised when an invalid state transition is attempted."""
 
 

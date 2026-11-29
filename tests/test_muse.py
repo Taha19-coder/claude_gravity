@@ -64,7 +64,7 @@ def test_muse_review_endpoint_requires_review_routing():
         "acceptance_criteria": "AC1",
     })
     assert r.status_code == 400
-    assert "REVIEW_ROUTING" in r.json()["detail"]
+    assert "REVIEW_ROUTING" in r.json()["message"]
 
     print("test_muse_review_endpoint_requires_review_routing: PASSED")
 

@@ -1,7 +1,7 @@
 ﻿# TwinForge Project Status
 
 ## Current Phase
-Phase 7 — Dashboard Completion (COMPLETE)
+Phase 8 — Hardening (COMPLETE)
 
 ## Integration Decisions Summary
 - **Claude Planner:** Claude Agent SDK for Python (\claude-agent-sdk\)
@@ -96,8 +96,19 @@ Phase 7 — Dashboard Completion (COMPLETE)
 - TypeScript types for all domain models
 - Production build compiles successfully (8 routes: /, /agents, /projects, /settings, /tasks, /tasks/[id])
 
+### Phase 8 — Hardening
+- Security policy engine (`security/policy.py`): command allowlist, destructive command denial, approval-required patterns
+- Sandbox boundary enforcement (`security/sandbox.py`): path validation, worktree path validation, path traversal prevention
+- Security middleware (`security/middleware.py`): security headers (CSP, X-Frame-Options, etc.), request size limits
+- Error handling (`security/errors.py`): standardized error responses, TwinForgeError base class, exception handlers
+- Security documentation (`docs/SECURITY.md`): security policy, approval gates, audit logging
+- Development documentation (`docs/DEVELOPMENT.md`): setup instructions, project structure, Windows compatibility
+- E2E tests (`tests/test_e2e.py`): full task lifecycle, security policy, sandbox validation, retry limits, error handling
+- All 27 tests pass (verification + worktree + API integration + E2E + Muse)
+
 ## Next Steps
-1. Hardening and E2E tests (Phase 8)
+- MVP is functionally complete
+- Optional: Add more E2E tests, performance testing, production deployment guide
 
 ## Known Issues
 - None yet
