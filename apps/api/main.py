@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import settings
 from database.session import engine, Base
-from api.v1 import projects, tasks, agents, verification, reviews, settings as settings_api, claude, workspaces, antigravity
+from api.v1 import projects, tasks, agents, verification, reviews, settings as settings_api, claude, workspaces, antigravity, muse
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -33,6 +33,7 @@ app.include_router(settings_api.router, prefix="/api/settings", tags=["settings"
 app.include_router(claude.router, prefix="/api/tasks", tags=["claude"])
 app.include_router(workspaces.router, prefix="/api/workspaces", tags=["workspaces"])
 app.include_router(antigravity.router, prefix="/api/antigravity", tags=["antigravity"])
+app.include_router(muse.router, prefix="/api/muse", tags=["muse"])
 
 
 @app.get("/api/health")

@@ -18,6 +18,7 @@ reliably, this adapter returns an unavailable state with a clear message.
 Do not fake successful reviews.
 """
 
+import asyncio
 import json
 import logging
 import os

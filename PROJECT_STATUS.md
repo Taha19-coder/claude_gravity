@@ -1,7 +1,7 @@
 ﻿# TwinForge Project Status
 
 ## Current Phase
-Phase 5 — Verification Engine (COMPLETE)
+Phase 6 — Muse Reviewer (COMPLETE)
 
 ## Completed Work
 - Repository connected to https://github.com/Taha19-coder/claude_gravity
@@ -79,10 +79,20 @@ Phase 5 — Verification Engine (COMPLETE)
 - Summary generation: pass/fail/error counts, all_passed flag, total duration
 - All 14 tests pass (verification + worktree + API integration)
 
+### Phase 6 — Muse Reviewer
+- Muse Code SDK adapter (`agents/muse_adapter.py`): integrates with `@muse-code/sdk` for independent QA code review
+- Structured review output: status (approved/needs_changes/blocked/review_error), summary, findings with severity, file, line, category, description, suggested fix
+- Graceful degradation when SDK not installed (reports unavailable, does not fake reviews)
+- Read-only mode: Muse never modifies the workspace
+- API endpoints: `POST /api/muse/{task_id}/review`, `GET /api/muse/status`
+- Review outcome routing: approved → READY_FOR_APPROVAL, needs_changes → FIXING, blocked/review_error → REVIEW_BLOCKED
+- Budget enforcement before FIXING transition (retry limits, token/cost budgets)
+- All 5 Muse tests pass (status endpoint, unavailable state, routing requirement, approved flow, needs_changes flow)
+- All 19 tests pass total
+
 ## Next Steps
-1. Integrate Muse Code SDK (Phase 6)
-2. Complete dashboard (Phase 7)
-3. Hardening and E2E tests (Phase 8)
+1. Complete dashboard (Phase 7)
+2. Hardening and E2E tests (Phase 8)
 
 ## Known Issues
 - None yet
