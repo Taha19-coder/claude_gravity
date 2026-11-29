@@ -1,0 +1,37 @@
+"""TwinForge FastAPI application."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from core.config import settings
+from database.session import engine, Base
+from api.v1 import projects, tasks, agents, verification, reviews, settings as settings_api
+
+# Create database tables
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(
+    title="TwinForge",
+    description="AI Software Engineering Command Center",
+    version="0.1.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(projects.router, prefix="/api/projects", tags=["projects"])
+app.include_router(tasks.router, prefix="/api/tasks", tags=["tasks"])
+app.include_router(agents.router, prefix="/api/agents", tags=["agents"])
+app.include_router(verification.router, prefix="/api/tasks", tags=["verification"])
+app.include_router(reviews.router, prefix="/api/tasks", tags=["reviews"])
+app.include_router(settings_api.router, prefix="/api/settings", tags=["settings"])
+
+
+@app.get("/api/health")
+async def health():
+    return {"status": "healthy", "service": "twinforge"}
