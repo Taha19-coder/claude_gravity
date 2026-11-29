@@ -146,7 +146,7 @@ async def cancel_task(task_id: str, db: Session = Depends(get_db)):
     return db.query(Task).filter(Task.id == task_id).first()
 
 
-@router.post("/{task_id}/retry")
+@router.post("/{task_id}/retry", response_model=TaskResponse)
 async def retry_task(task_id: str, db: Session = Depends(get_db)):
     task = db.query(Task).filter(Task.id == task_id).first()
     if not task:
@@ -185,7 +185,7 @@ async def plan(task_id: str, db: Session = Depends(get_db)):
     return db.query(Task).filter(Task.id == task_id).first()
 
 
-@router.post("/{task_id}/plan-ready")
+@router.post("/{task_id}/plan-ready", response_model=TaskResponse)
 async def plan_ready(task_id: str, plan_in: PlanReady, db: Session = Depends(get_db)):
     """Mark planning complete — called after Claude produces a plan."""
     task = db.query(Task).filter(Task.id == task_id).first()

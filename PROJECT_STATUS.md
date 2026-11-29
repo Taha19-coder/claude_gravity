@@ -20,7 +20,7 @@ Phase 0 — Research and Architecture (COMPLETE)
 - **Database:** PostgreSQL + SQLAlchemy + Alembic
 
 ## Current Phase
-Phase 3 — Claude Planner (COMPLETE)
+Phase 4 — Antigravity Developer (COMPLETE)
 
 ## Completed Work
 ### Phase 1 — Foundation
@@ -59,12 +59,20 @@ Phase 3 — Claude Planner (COMPLETE)
 - Graceful degradation when ANTHROPIC_API_KEY is not set
 - All endpoints tested with TestClient (missing API key, mocked successful plan)
 
+### Phase 4 — Antigravity Developer
+- Git worktree manager (`workspaces/manager.py`): create/remove worktrees, get diff, list worktrees, commit changes
+- Worktree API endpoints: `POST /api/workspaces/{task_id}/worktree`, `DELETE /api/workspaces/{task_id}/worktree`, `GET /api/workspaces/{task_id}/diff`, `GET /api/workspaces/{task_id}/worktrees`
+- Antigravity execution API endpoint: `POST /api/antigravity/{task_id}/implement` — calls Antigravity CLI, captures output, records AgentRun
+- Antigravity status endpoint: `GET /api/antigravity/status`
+- Worktree creation tested with real Git repository (init, commit, worktree add/remove, diff)
+- Full task flow integration tested (project → task → plan → workspace → implement → verify → review → approve)
+- All 6 tests pass (worktree + API integration)
+
 ## Next Steps
-1. Integrate Antigravity CLI (Phase 4)
-2. Build verification engine (Phase 5)
-3. Integrate Muse Code SDK (Phase 6)
-4. Complete dashboard (Phase 7)
-5. Hardening and E2E tests (Phase 8)
+1. Build verification engine (Phase 5)
+2. Integrate Muse Code SDK (Phase 6)
+3. Complete dashboard (Phase 7)
+4. Hardening and E2E tests (Phase 8)
 
 ## Known Issues
 - None yet

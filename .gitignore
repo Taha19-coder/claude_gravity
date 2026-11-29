@@ -50,8 +50,8 @@ Thumbs.db
 logs/
 *.log
 
-# Workspaces
-workspaces/
+# Runtime workspaces (not source code)
+/workspaces/
 
 # Node.js
 node_modules/
