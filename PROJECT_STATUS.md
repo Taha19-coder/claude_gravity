@@ -20,7 +20,7 @@ Phase 0 — Research and Architecture (COMPLETE)
 - **Database:** PostgreSQL + SQLAlchemy + Alembic
 
 ## Current Phase
-Phase 2 — Orchestrator (COMPLETE)
+Phase 3 — Claude Planner (COMPLETE)
 
 ## Completed Work
 ### Phase 1 — Foundation
@@ -49,14 +49,22 @@ Phase 2 — Orchestrator (COMPLETE)
 - API endpoints: /plan, /plan-ready, /workspace-ready, /implementation-complete, /verification-complete, /review-complete, /events, /diff, /logs, /approve, /reject
 - All endpoints tested with TestClient including edge cases (low risk skips Muse, retry limit, cancellation, review needs_changes)
 
+### Phase 3 — Claude Planner
+- Agent adapter base class (`AgentAdapter`, `AgentResult`)
+- Claude Agent SDK integration (`claude_adapter.py`) using `claude-agent-sdk==0.2.189`
+- Structured plan output model (`ClaudePlanOutput` with Pydantic validation)
+- Antigravity CLI adapter stub (`antigravity_adapter.py`)
+- Muse Code SDK adapter stub with unavailable state (`muse_adapter.py`)
+- API endpoint: `POST /api/tasks/{task_id}/claude-plan` — calls Claude, saves plan, transitions to PLAN_READY
+- Graceful degradation when ANTHROPIC_API_KEY is not set
+- All endpoints tested with TestClient (missing API key, mocked successful plan)
+
 ## Next Steps
-1. Create Next.js frontend shell
-2. Integrate Claude Agent SDK (Phase 3)
-3. Integrate Antigravity CLI (Phase 4)
-4. Build verification engine (Phase 5)
-5. Integrate Muse Code SDK (Phase 6)
-6. Complete dashboard (Phase 7)
-7. Hardening and E2E tests (Phase 8)
+1. Integrate Antigravity CLI (Phase 4)
+2. Build verification engine (Phase 5)
+3. Integrate Muse Code SDK (Phase 6)
+4. Complete dashboard (Phase 7)
+5. Hardening and E2E tests (Phase 8)
 
 ## Known Issues
 - None yet
