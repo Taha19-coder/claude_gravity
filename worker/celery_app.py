@@ -5,7 +5,7 @@ celery_app = Celery(
     "twinforge",
     broker=settings.REDIS_URL,
     backend=settings.REDIS_URL,
-    include=["worker.tasks"],
+    include=["worker.tasks", "worker.orchestrate"],
 )
 
 celery_app.conf.task_acks_late = True

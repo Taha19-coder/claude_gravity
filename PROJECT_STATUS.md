@@ -20,9 +20,10 @@ Phase 0 — Research and Architecture (COMPLETE)
 - **Database:** PostgreSQL + SQLAlchemy + Alembic
 
 ## Current Phase
-Phase 1 — Foundation (COMPLETE)
+Phase 2 — Orchestrator (COMPLETE)
 
 ## Completed Work
+### Phase 1 — Foundation
 - Monorepo directory structure created
 - FastAPI backend with health endpoint (`/api/health`)
 - SQLAlchemy models (Project, Task, AgentRun, VerificationRun, Review, TaskEvent, Approval)
@@ -37,16 +38,25 @@ Phase 1 — Foundation (COMPLETE)
 - All API endpoints tested and working with TestClient
 - Python 3.12 installed and dependencies installed
 
+### Phase 2 — Orchestrator
+- Task state machine with 15 states (CREATED → ANALYZING → PLANNING → PLAN_READY → WORKSPACE_CREATING → IMPLEMENTING → VERIFYING → REVIEW_ROUTING → [READY_FOR_APPROVAL | FIXING] → terminal states)
+- State transition validation (invalid transitions rejected)
+- Event persistence (TaskEvent model, emit_event on every transition)
+- Risk classification (low/medium/high based on keywords)
+- Budget enforcement (token budget, cost budget, retry limit)
+- Celery worker with orchestration tasks (run_task, cancel_task, health_check)
+- Orchestration service wrapper for worker context
+- API endpoints: /plan, /plan-ready, /workspace-ready, /implementation-complete, /verification-complete, /review-complete, /events, /diff, /logs, /approve, /reject
+- All endpoints tested with TestClient including edge cases (low risk skips Muse, retry limit, cancellation, review needs_changes)
+
 ## Next Steps
 1. Create Next.js frontend shell
-2. Add Alembic migration for initial schema
-3. Implement task state machine (Phase 2)
-4. Integrate Claude Agent SDK (Phase 3)
-5. Integrate Antigravity CLI (Phase 4)
-6. Build verification engine (Phase 5)
-7. Integrate Muse Code SDK (Phase 6)
-8. Complete dashboard (Phase 7)
-9. Hardening and E2E tests (Phase 8)
+2. Integrate Claude Agent SDK (Phase 3)
+3. Integrate Antigravity CLI (Phase 4)
+4. Build verification engine (Phase 5)
+5. Integrate Muse Code SDK (Phase 6)
+6. Complete dashboard (Phase 7)
+7. Hardening and E2E tests (Phase 8)
 
 ## Known Issues
 - None yet
